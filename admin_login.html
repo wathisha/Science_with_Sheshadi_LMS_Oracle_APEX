@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Educator & Admin Login - Science with Sheshadi LMS</title>
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Rajdhani:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#ff5900',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        },
+                        yadea: {
+                            orange: '#ff5900',
+                            dark: '#0b0e14',
+                            carbon: '#12161f',
+                            cyan: '#00d2ff',
+                        }
+                    }
+                }
+            }
+        }
+        }
+    </script>
+</head>
+<body class="theme-light antialiased min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Header Navigation -->
+    <header class="bg-white/95 dark:bg-slate-950/90 border-b border-slate-200 dark:border-orange-500/30 py-3.5 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="assets/images/logo.png" alt="Logo" class="branding-logo h-9 w-9 sm:h-10 sm:w-10 object-contain rounded-xl border border-amber-500/30 p-1 bg-slate-950 shadow-sm">
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold font-cinzel text-amber-600 dark:text-amber-300 branding-academy-name">SCIENCE with SHESHADI</h1>
+                    <p class="text-[10px] sm:text-[11px] text-[#FF5900] dark:text-orange-400 font-rajdhani uppercase tracking-wider branding-tagline">Multi-User Educator & Admin Hub</p>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center space-x-2">
+                <!-- Theme Toggle Button -->
+                <button type="button" onclick="window.LMSCore.toggleTheme()" class="theme-toggle-btn shadow-sm text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon text-indigo-600 mr-1"></i>
+                    <span class="hidden xs:inline">Dark</span>
+                </button>
+                
+                <a href="index.html" class="text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-amber-500 flex items-center space-x-1.5 bg-slate-100 dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 transition shadow-sm">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="hidden sm:inline">Hub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container: Admin Login -->
+    <main class="max-w-lg mx-auto px-4 py-8 sm:py-12 flex-grow flex flex-col justify-center w-full">
+
+        <div class="glass-panel p-6 sm:p-8 space-y-6 border-orange-500/40 shadow-orange-500/10 shadow-2xl relative overflow-hidden">
+            
+            <!-- Detected Device Banner -->
+            <div class="flex items-center justify-between bg-slate-100 dark:bg-slate-900/90 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-[11px]">
+                <div class="flex items-center space-x-2">
+                    <span class="text-slate-500 dark:text-slate-400 font-medium">Access Device:</span>
+                    <span id="detectedDeviceBadge" class="font-bold text-cyan-600 dark:text-cyan-400 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> Detecting...
+                    </span>
+                </div>
+                <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                    <i class="fa-solid fa-shield-halved"></i> Pure JSON DB
+                </span>
+            </div>
+
+            <!-- Avatar & Header -->
+            <div class="text-center space-y-2 relative z-10">
+                <div class="relative inline-block">
+                    <img src="assets/images/teacher_banner.png" alt="Teacher Avatar" class="branding-teacher-photo w-20 h-24 object-cover rounded-2xl border-2 border-amber-400 mx-auto shadow-lg bg-slate-950">
+                    <span class="absolute -bottom-2 -right-2 bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow-md">
+                        RBAC
+                    </span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold font-cinzel text-amber-600 dark:text-amber-300">Staff & Admin Login</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Multi-User Authentication with Role Privileges</p>
+            </div>
+
+            <!-- Login Error Message -->
+            <div id="loginError" class="hidden p-3 bg-red-500/10 border border-red-500/40 rounded-xl text-red-500 dark:text-red-400 text-xs text-center font-semibold">
+                Invalid username or password. Please check your credentials.
+            </div>
+
+            <!-- Login Success Message -->
+            <div id="loginSuccess" class="hidden p-3 bg-emerald-500/10 border border-emerald-500/40 rounded-xl text-emerald-600 dark:text-emerald-400 text-xs text-center font-semibold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-circle-check"></i> <span id="loginSuccessText">Authenticated! Redirecting to Dashboard...</span>
+            </div>
+
+            <!-- Form -->
+            <form id="adminLoginForm" class="space-y-4 relative z-10">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">Username / Email ID:</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="adminUser" required placeholder="sheshadi, wathisha, nipuna, kamal..." class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500 font-mono transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">Password:</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="password" id="adminPass" required placeholder="••••••••" class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500 font-mono transition">
+                        <button type="button" id="togglePassBtn" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-500 text-xs focus:outline-none" title="Show/Hide password">
+                            <i class="fa-solid fa-eye" id="togglePassIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-extrabold py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center space-x-2 shadow-lg shadow-amber-500/20 transition transform active:scale-[0.98]">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Log In to LMS Dashboard</span>
+                </button>
+            </form>
+
+            <!-- Quick Demo Accounts Switcher -->
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800/80 space-y-2.5">
+                <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Quick Demo Logins:</span>
+                    <span class="text-[10px] text-slate-400">Click to autofill</span>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <button type="button" onclick="fillCredentials('sheshadi', 'admin@0305')" class="flex flex-col text-left p-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition group">
+                        <span class="font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1">
+                            <i class="fa-solid fa-crown text-[10px] text-amber-500"></i> Sheshadi
+                        </span>
+                        <span class="text-[10px] text-slate-500">Super Admin / Owner</span>
+                    </button>
+
+                    <button type="button" onclick="fillCredentials('wathisha', 'admin2026')" class="flex flex-col text-left p-2 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 transition group">
+                        <span class="font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
+                            <i class="fa-solid fa-laptop-code text-[10px] text-indigo-500"></i> Wathisha
+                        </span>
+                        <span class="text-[10px] text-slate-500">Tech Admin / Lead</span>
+                    </button>
+
+                    <button type="button" onclick="fillCredentials('nipuna', 'teacher123')" class="flex flex-col text-left p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition group">
+                        <span class="font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
+                            <i class="fa-solid fa-chalkboard-user text-[10px] text-emerald-500"></i> Nipuna P.
+                        </span>
+                        <span class="text-[10px] text-slate-500">Senior Science Teacher</span>
+                    </button>
+
+                    <button type="button" onclick="fillCredentials('kamal', 'staff123')" class="flex flex-col text-left p-2 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 transition group">
+                        <span class="font-bold text-purple-700 dark:text-purple-300 flex items-center gap-1">
+                            <i class="fa-solid fa-clipboard-user text-[10px] text-purple-500"></i> Kamal S.
+                        </span>
+                        <span class="text-[10px] text-slate-500">Registrar & Data Officer</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Multi-Device Compatibility Info -->
+            <div class="bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
+                <div class="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                    <i class="fa-solid fa-network-wired text-amber-500"></i>
+                    <span>Multi-Device Concurrent Access Ready</span>
+                </div>
+                <p>Teachers, administrators, and staff can log in simultaneously from Desktop PCs, Tablets/iPads, and Mobile Phones with instant real-time synchronization.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Sathsarani Science Academy. Pure JSON Database Multi-User Engine.</p>
+    </footer>
+
+    <script src="assets/js/lms-core.js"></script>
+    <script>
+        function fillCredentials(user, pass) {
+            document.getElementById('adminUser').value = user;
+            document.getElementById('adminPass').value = pass;
+            document.getElementById('loginError').classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.LMSCore) {
+                window.LMSCore.applyThemeAndBranding();
+                
+                // Show detected client device
+                const dev = window.LMSCore.getDeviceInfo();
+                const badgeEl = document.getElementById('detectedDeviceBadge');
+                if (badgeEl) {
+                    let icon = 'fa-desktop';
+                    if (dev.isMobile) icon = 'fa-mobile-screen';
+                    if (dev.isTablet) icon = 'fa-tablet-screen-button';
+                    badgeEl.innerHTML = `<i class="fa-solid ${icon}"></i> ${dev.deviceType} (${dev.os})`;
+                }
+            }
+
+            // Password Toggle
+            const toggleBtn = document.getElementById('togglePassBtn');
+            const passInput = document.getElementById('adminPass');
+            const toggleIcon = document.getElementById('togglePassIcon');
+            if (toggleBtn && passInput) {
+                toggleBtn.addEventListener('click', () => {
+                    const isPass = passInput.type === 'password';
+                    passInput.type = isPass ? 'text' : 'password';
+                    toggleIcon.className = isPass ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+                });
+            }
+        });
+
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value.trim();
+            const loginError = document.getElementById('loginError');
+            const loginSuccess = document.getElementById('loginSuccess');
+            const submitBtn = document.getElementById('submitBtn');
+
+            loginError.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Verifying Credentials...</span>';
+
+            try {
+                const authenticatedUser = await window.LMSCore.authenticateUser(user, pass);
+                if (authenticatedUser) {
+                    loginSuccess.classList.remove('hidden');
+                    document.getElementById('loginSuccessText').textContent = `Welcome, ${authenticatedUser.name} (${authenticatedUser.roleName || authenticatedUser.role})! Redirecting...`;
+                    setTimeout(() => {
+                        window.location.href = 'admin.html';
+                    }, 800);
+                } else {
+                    loginError.textContent = 'Invalid username or password. Please try again.';
+                    loginError.classList.remove('hidden');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Log In to LMS Dashboard</span>';
+                }
+            } catch (err) {
+                loginError.textContent = err.message || 'Authentication error. Please try again.';
+                loginError.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Log In to LMS Dashboard</span>';
+            }
+        });
+    </script>
+</body>
+</html>

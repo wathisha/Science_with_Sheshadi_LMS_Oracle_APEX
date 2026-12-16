@@ -1,0 +1,35 @@
+{
+  "name": "ics-school-erp-lms",
+  "version": "4.0.0",
+  "description": "Independent Collective School (ICS) ERP - Cloud-Ready Multi-User School Management System with TiDB Cloud Serverless Support (ics-school-cluster)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "migrate": "node migrate-json-to-mysql.js",
+    "test:db": "node test-mysql-connection.js",
+    "migrate:oracle": "node migrate-json-to-oracle.js",
+    "test:oracle": "node test-oracle-connection.js"
+  },
+  "keywords": [
+    "ics-school",
+    "cambridge",
+    "lms",
+    "erp",
+    "tidb-cloud",
+    "mysql",
+    "education",
+    "school-management",
+    "nodejs"
+  ],
+  "author": "Independent Collective School (ICS)",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mysql2": "^3.9.7",
+    "oracledb": "^6.6.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
