@@ -165,7 +165,7 @@
     const DEFAULT_CLOUD_CONFIG = {
         enabled: true,
         provider: "oracle_apex", // "oracle_apex", "node_server", "cloud_json", "local_json"
-        oracleApexOrdsUrl: "", // e.g. "https://apex.oracle.com/ords/your_schema"
+        oracleApexOrdsUrl: "https://oracleapex.com/ords/laknath", // e.g. "https://apex.oracle.com/ords/your_schema"
         cloudJsonStudentsUrl: "https://api.npoint.io/182e3982fc6e4d9dcd58",
         cloudJsonConfigUrl: "",
         nodeServerUrl: "", // Defaults to current host if served via server.js
