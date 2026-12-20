@@ -20,7 +20,7 @@
         hotlines: "071 781 2092 | 077 161 4260",
         teacherPhoto: "assets/images/teacher_banner.png",
         bgImage: "assets/images/lms_background.png",
-        theme: "light",
+        theme: "dark",
         subjectList: ["06 - Science", "07 - Science", "08 - Science", "09 - Science", "10 - Science", "11 - Science"],
         announcement: "Welcome to Sheshadi Science Academy LMS! Grade 06-11 Science Master Guidebooks, past paper revisions, WhatsApp & Zoom live classes are active.",
         offerings: [
@@ -436,18 +436,7 @@
         // 2. THEME & BRANDING ENGINE
         // =========================================================================
         getTheme() {
-            return localStorage.getItem('erp_theme_mode') || 'dark';
-        },
-        setTheme(mode) {
-            const theme = (mode === 'dark') ? 'dark' : 'light';
-            localStorage.setItem('erp_theme_mode', theme);
-            this.applyThemeAndBranding();
-            return theme;
-        },
-        toggleTheme() {
-            const current = this.getTheme();
-            const newTheme = (current === 'dark') ? 'light' : 'dark';
-            return this.setTheme(newTheme);
+          return 'dark';
         },
 
         // =========================================================================
