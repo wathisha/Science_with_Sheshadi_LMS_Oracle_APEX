@@ -338,3 +338,7 @@ body.theme-dark ::-webkit-scrollbar-thumb {
         color: #111 !important;
     }
 }
+
+.theme-toggle-btn {
+    display: none !important;
+}
