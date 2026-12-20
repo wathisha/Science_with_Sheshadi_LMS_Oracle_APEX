@@ -436,7 +436,7 @@
         // 2. THEME & BRANDING ENGINE
         // =========================================================================
         getTheme() {
-          return 'dark';
+          return localStorage.getItem('erp_theme_mode') || 'light';
         },
 
         // =========================================================================
@@ -1533,9 +1533,9 @@
 
             if (settings.bgImage) {
                 if (theme === 'dark') {
-                    document.body.style.backgroundImage = `linear-gradient(to bottom, rgba(12, 7, 16, 0.88), rgba(15, 8, 20, 0.94)), radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.20) 0%, transparent 60%), radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.15) 0%, transparent 50%), url("${settings.bgImage}")`;
+                    document.body.style.backgroundImage = `linear-gradient(to bottom, rgba(32, 33, 36, 0.94), rgba(32, 33, 36, 0.96)), radial-gradient(circle at 15% 10%, rgba(138, 180, 248, 0.10) 0%, transparent 45%), url("${settings.bgImage}")`;
                 } else {
-                    document.body.style.backgroundImage = `linear-gradient(135deg, rgba(248, 250, 252, 0.96) 0%, rgba(241, 245, 249, 0.94) 50%, rgba(254, 243, 199, 0.40) 100%), radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 60%), radial-gradient(circle at 90% 80%, rgba(225, 29, 72, 0.05) 0%, transparent 50%), url("${settings.bgImage}")`;
+                    document.body.style.backgroundImage = `linear-gradient(135deg, rgba(248, 249, 250, 0.97) 0%, rgba(241, 243, 244, 0.96) 50%, rgba(232, 240, 254, 0.92) 100%), radial-gradient(circle at 12% 8%, rgba(26, 115, 232, 0.06) 0%, transparent 45%), radial-gradient(circle at 82% 86%, rgba(52, 168, 83, 0.05) 0%, transparent 45%), url("${settings.bgImage}")`;
                 }
             }
         },
