@@ -439,15 +439,7 @@
             return localStorage.getItem('erp_theme_mode') || 'dark';
         },
         setTheme(mode) {
-            const theme = (mode === 'dark') ? 'dark' : 'light';
-            localStorage.setItem('erp_theme_mode', theme);
-            this.applyThemeAndBranding();
-            return theme;
-        },
-        toggleTheme() {
-            const current = this.getTheme();
-            const newTheme = (current === 'dark') ? 'light' : 'dark';
-            return this.setTheme(newTheme);
+              return 'dark';
         },
 
         // =========================================================================
