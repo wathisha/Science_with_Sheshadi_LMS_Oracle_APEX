@@ -920,18 +920,16 @@
                     else if (type === 'documents') endpoint = '/api/documents';
                     else if (type === 'logs') endpoint = '/api/logs';
 
-                    await fetch(`${serverBase}${endpoint}`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'x-admin-user': currentUser.username || 'admin',
-                            'x-device-type': devInfo.deviceType
-                        },
-                        body: JSON.stringify(payload)
-                    });
-                } catch (err) {
-                    console.error("Node server push error:", err);
-                }
+     const res = await fetch(`${serverBase}${endpoint}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+});
+if (!res.ok) {
+    const err = await res.text();
+    console.error(`Oracle APEX error (${res.status}):`, err);
+    alert(`Failed to save to Oracle Database (${res.status}): ${err}`);
+}
             }
 
             // 2. Cloud JSON endpoint fallback (npoint.io)
@@ -1353,7 +1351,8 @@
             };
 
             students.push(newRecord);
-            await this.saveStudents(students);
+            localStorage.setItem('lms_students', JSON.stringify(students));
+            await this.pushToCloud('students', newRecord);
             return { students, newRecord };
         },
 
